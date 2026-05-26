@@ -1,0 +1,28 @@
+{
+  "name": "tractor-beam",
+  "version": "0.1.0",
+  "description": "Beam AeroSpace windows and Chrome tabs to the current workspace",
+  "bin": {
+    "tractor-beam": "./bin/tractor-beam",
+    "beam": "./bin/beam"
+  },
+  "type": "module",
+  "scripts": {
+    "raycast:dev": "pnpm --dir raycast run dev",
+    "raycast:build": "pnpm --dir raycast run build",
+    "raycast:lint": "pnpm --dir raycast run lint"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "aerospace",
+    "chrome",
+    "window-management",
+    "tractor-beam",
+    "beam",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT"
+}

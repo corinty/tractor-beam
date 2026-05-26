@@ -1,0 +1,30 @@
+[metadata]
+name = "beam"
+description = "Tractor Beam window and Chrome tab manager"
+requirements = ["beam", "aerospace", "osascript"]
+
+[source]
+command = "\"${BEAM_BIN:-beam}\" list --filter-pending --prefer-cache"
+no_sort = true
+frecency = false
+output = "{regex_extract:\\S+$}"
+
+[keybindings]
+enter = "actions:summon"
+ctrl-enter = "actions:raise"
+ctrl-d = ["actions:close", "reload_source"]
+
+[actions.summon]
+description = "Summon selected window or tab here"
+command = "\"${BEAM_BIN:-beam}\" summon \"{regex_extract:\\S+$}\""
+mode = "execute"
+
+[actions.raise]
+description = "Raise selected window or tab in place"
+command = "\"${BEAM_BIN:-beam}\" raise \"{regex_extract:\\S+$}\""
+mode = "execute"
+
+[actions.close]
+description = "Close selected window or tab"
+command = "\"${BEAM_BIN:-beam}\" close-async \"{regex_extract:\\S+$}\""
+mode = "fork"
